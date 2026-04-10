@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messorik e.U. - Mobiler Schärfdienst</title>
+    <meta name="description" content="Mobiler Schärfdienst für Messer, Scheren, Äxte und Werkzeuge in St. Pölten und Umgebung.">
+    <!-- Google Fonts: Outfi for modern geometric feel, Inter for readable body text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <!-- Background layers -->
+    <div class="ambient-gradient"></div>
+    <div class="light-beam"></div>
+    <canvas id="particleCanvas"></canvas>
+    <div class="parallax-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+    
+    <!-- Proximity Glow Overlay -->
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="#hero" class="logo-link">
+                <!-- Fallback to text if logo image is broken/missing path issue -->
+                <img src="logo.jpg" alt="Messorik Logo" class="logo-img">
+                <span class="logo-text">Messorik</span>
+            </a>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menü öffnen">
+                <i data-lucide="menu"></i>
+            </button>
+            <nav class="nav-links" id="navLinks">
+                <a href="#about" class="nav-link nav-item">Über uns</a>
+                <a href="#services" class="nav-link nav-item">Leistungen</a>
+                <a href="#portfolio" class="nav-link nav-item">Portfolio</a>
+                <a href="#contact" class="nav-link nav-item">Kontakt</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Home / Hero Section -->
+        <section id="hero" class="hero-section">
+            <div class="video-container">
+                <video autoplay loop muted playsinline class="bg-video">
+                    <source src="videomess.mp4" type="video/mp4">
+                    Dein Browser unterstützt keine HTML5-Videos.
+                </video>
+                <div class="video-overlay"></div>
+            </div>
+            
+            <div class="hero-content">
+                <p class="subtitle">Willkommen bei Messorik e.U.</p>
+                <h1 class="main-title">Präzise Schärfe.<br><span class="gradient-text">Vor Ihrer Haustür.</span></h1>
+                <p class="hero-description">Der mobile Schärfdienst für Messer, Scheren und Werkzeuge in St. Pölten und Umgebung.</p>
+                <a href="#services" class="btn btn-primary">Unsere Leistungen <i data-lucide="arrow-right"></i></a>
+            </div>
+        </section>
+
+        <!-- About Us Section -->
+        <section id="about" class="about-section padded-section">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="about-text-container">
+                        <h2 class="section-title">Wer wir sind</h2>
+                        <div class="accent-line"></div>
+                        <p class="body-text lead">
+                            Wir sind ein mobiler Schärfdienst für Messer, Scheren, Äxte und Werkzeuge in St. Pölten und Umgebung. 
+                        </p>
+                        <p class="body-text">
+                            Wir kommen direkt zu Ihnen und schärfen Ihre Schneidwerkzeuge professionell und materialschonend. Die Arbeit erfolgt in unserem Servicebus vor Ort. Wir übernehmen die Werkzeuge an Ihrer Haustür, schleifen sie direkt im Fahrzeug und bringen sie anschließend fertig geschärft zurück.
+                        </p>
+                        <p class="body-text">
+                            Ob Küchenmesser, Friseurscheren oder Gartengeräte, wir sorgen für präzise Schärfe und optimale Leistung. <strong class="highlight">Schnell, zuverlässig und flexibel.</strong>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="services-section padded-section">
+            <div class="container">
+                <div class="section-header text-center">
+                    <h2 class="section-title">Unsere Leistungen</h2>
+                    <p class="section-subtitle">Professioneller Schliff für alle Ihre Werkzeuge</p>
+                </div>
+                
+                <div class="services-grid" id="proximityGrid">
+                    <!-- Service Card 1 -->
+                    <div class="service-card hover-lift interactable">
+                        <div class="card-border-beam"></div>
+                        <div class="card-content">
+                            <div class="icon-wrapper">
+                                <i data-lucide="utensils" class="service-icon"></i>
+                            </div>
+                            <h3 class="card-title">Küchenmesser</h3>
+                            <p class="card-text">Präzisionsschliff für Ihre Koch- und Küchenmesser, damit das Kochen wieder Freude macht.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Service Card 2 -->
+                    <div class="service-card hover-lift interactable">
+                        <div class="card-border-beam"></div>
+                        <div class="card-content">
+                            <div class="icon-wrapper">
+                                <i data-lucide="scissors" class="service-icon"></i>
+                            </div>
+                            <h3 class="card-title">Friseurscheren</h3>
+                            <p class="card-text">Materialschonender und exakter Schliff für professionelle Haarscheren und Trimmscheren.</p>
+                        </div>
+                    </div>
+
+                    <!-- Service Card 3 -->
+                    <div class="service-card hover-lift interactable">
+                        <div class="card-border-beam"></div>
+                        <div class="card-content">
+                            <div class="icon-wrapper">
+                                <i data-lucide="shovel" class="service-icon"></i>
+                            </div>
+                            <h3 class="card-title">Gartengeräte</h3>
+                            <p class="card-text">Baumscheren, Heckenscheren und Rasenmähermesser – scharf durch jede Gartensaison.</p>
+                        </div>
+                    </div>
+
+                    <!-- Service Card 4 -->
+                    <div class="service-card hover-lift interactable">
+                        <div class="card-border-beam"></div>
+                        <div class="card-content">
+                            <div class="icon-wrapper">
+                                <i data-lucide="axe" class="service-icon"></i>
+                            </div>
+                            <h3 class="card-title">Äxte & Werkzeuge</h3>
+                            <p class="card-text">Zuverlässige Schärfe für schweres Gerät, Spaltäxte, Beile und weitere Handwerkzeuge.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Placeholder -->
+        <section id="portfolio" class="portfolio-section padded-section">
+            <div class="container">
+                <div class="section-header text-center">
+                    <h2 class="section-title">Portfolio</h2>
+                    <p class="section-subtitle">Eindrücke unserer Arbeit</p>
+                </div>
+                <div class="portfolio-grid">
+                    <div class="portfolio-item interactable hover-lift">
+                        <div class="portfolio-content">
+                            <span>Bildmaterial folgt</span>
+                        </div>
+                    </div>
+                    <div class="portfolio-item interactable hover-lift">
+                        <div class="portfolio-content">
+                            <span>Bildmaterial folgt</span>
+                        </div>
+                    </div>
+                    <div class="portfolio-item interactable hover-lift">
+                        <div class="portfolio-content">
+                            <span>Bildmaterial folgt</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact-section padded-section">
+            <div class="container">
+                <div class="contact-wrapper">
+                    <div class="contact-info">
+                        <h2 class="section-title">Kontaktieren Sie uns</h2>
+                        <p class="body-text">Vereinbaren Sie noch heute einen Termin. Wir kommen bequem mit unserem Servicebus zu Ihnen nach Hause oder in Ihr Geschäft.</p>
+                        
+                        <div class="contact-details">
+                            <div class="contact-detail-item">
+                                <i data-lucide="map-pin"></i>
+                                <span>St. Pölten und Umgebung</span>
+                            </div>
+                            <div class="contact-detail-item">
+                                <i data-lucide="phone"></i>
+                                <span>+43 XXX XXXXXXX</span>
+                            </div>
+                            <div class="contact-detail-item">
+                                <i data-lucide="mail"></i>
+                                <span>office@messorik.at</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-form-container interactable">
+                        <form class="contact-form" onsubmit="event.preventDefault(); alert('Vielen Dank für Ihre Anfrage!');">
+                            <div class="form-group">
+                                <label for="name">Name</label>
+                                <input type="text" id="name" required placeholder="Ihr vollständiger Name">
+                            </div>
+                            <div class="form-group">
+                                <label for="email">E-Mail</label>
+                                <input type="email" id="email" required placeholder="ihre.email@adresse.at">
+                            </div>
+                            <div class="form-group">
+                                <label for="service">Was möchten Sie schärfen lassen?</label>
+                                <select id="service">
+                                    <option value="kitchen">Küchenmesser</option>
+                                    <option value="scissors">Friseurscheren</option>
+                                    <option value="garden">Gartengeräte</option>
+                                    <option value="tools">Äxte & Werkzeuge</option>
+                                    <option value="other">Sonstiges</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Nachricht</label>
+                                <textarea id="message" rows="4" placeholder="Ihre Nachricht oder spezielle Wünsche..."></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary submit-btn">Anfrage senden <i data-lucide="send"></i></button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <span class="logo-text">Messorik e.U.</span>
+                    <p class="footer-desc">Der mobile Schärfdienst.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#about">Über uns</a>
+                    <a href="#services">Leistungen</a>
+                    <a href="#contact">Kontakt</a>
+                    <a href="#">Impressum</a>
+                    <a href="#">Datenschutz</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Messorik e.U. - Alle Rechte vorbehalten.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        // Initialize lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
